@@ -1,4 +1,15 @@
 export default async function handler(req, res) {
+  // ✅ CORS HEADERS (IMPORTANT)
+  res.setHeader("Access-Control-Allow-Credentials", "true");
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS,POST");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+  // ✅ Handle preflight request
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
@@ -13,15 +24,12 @@ export default async function handler(req, res) {
       ai_response,
     } = req.body;
 
-    const AIRTABLE_API_KEY = process.env.AIRTABLE_API_KEY;
-    const BASE_ID = process.env.AIRTABLE_BASE_ID;
-
-    const url = `https://api.airtable.com/v0/${BASE_ID}/workout_logs`;
+    const url = `https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/workout_logs`;
 
     const response = await fetch(url, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${AIRTABLE_API_KEY}`,
+        Authorization: `Bearer ${process.env.AIRTABLE_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -39,15 +47,7 @@ export default async function handler(req, res) {
 
     const data = await response.json();
 
-  if (!response.ok) {
-    console.error("AIRTABLE ERROR FULL:", data);
-    return res.status(500).json({
-      error: "Airtable error",
-      details: data,
-    });
-  }
-
-    return res.status(200).json({ success: true, data });
+    return res.status(200).json(data);
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: "Server error" });
