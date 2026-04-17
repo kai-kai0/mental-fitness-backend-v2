@@ -6,7 +6,7 @@ const openai = new OpenAI({
 
 export default async function handler(req, res) {
   // ✅ Add CORS headers
-  res.setHeader('Access-Control-Allow-Origin', '*'); // Or specify your Softr domain
+  res.setHeader("Access-Control-Allow-Origin", "https://karie10726.softr.app");//res.setHeader('Access-Control-Allow-Origin', '*'); // Or specify your Softr domain
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
