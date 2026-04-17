@@ -22,6 +22,7 @@ export default async function handler(req, res) {
       category,
       user_input,
       ai_response,
+      feedback_rating,
     } = req.body;
 
     const url = `https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/workout_logs`;
@@ -41,6 +42,7 @@ export default async function handler(req, res) {
           user_input,
           ai_response,
           timestamp: new Date().toISOString(),
+          feedback_rating,
         },
       }),
     });
