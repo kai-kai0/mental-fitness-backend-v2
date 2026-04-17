@@ -39,10 +39,13 @@ export default async function handler(req, res) {
 
     const data = await response.json();
 
-    if (!response.ok) {
-      console.error(data);
-      return res.status(500).json({ error: "Airtable error" });
-    }
+  if (!response.ok) {
+    console.error("AIRTABLE ERROR FULL:", data);
+    return res.status(500).json({
+      error: "Airtable error",
+      details: data,
+    });
+  }
 
     return res.status(200).json({ success: true, data });
   } catch (err) {
